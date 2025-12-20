@@ -1,68 +1,47 @@
 import 'package:flutter/cupertino.dart';
-import 'dart:ui';
+import 'package:flutter/material.dart';
 
-void main() => runApp(const MyApp());
+void main() => runApp(const MyGameListApp());
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class Game {
+  final String title, genre, emoji;
+  final Color color;
+  const Game({required this.title, required this.genre, required this.emoji, required this.color});
+}
 
+class MyGameListApp extends StatelessWidget {
+  const MyGameListApp({super.key});
   @override
   Widget build(BuildContext context) {
-    // CupertinoApp donne le style Apple par défaut
     return const CupertinoApp(
-      theme: CupertinoThemeData(brightness: Brightness.dark),
-      home: AppleGlassPage(),
       debugShowCheckedModeBanner: false,
+      theme: CupertinoThemeData(brightness: Brightness.dark),
+      home: GameListPage(),
     );
   }
 }
 
-class AppleGlassPage extends StatelessWidget {
-  const AppleGlassPage({super.key});
+class GameListPage extends StatelessWidget {
+  const GameListPage({super.key});
+
+  final List<Game> myGames = const [
+    Game(title: "FC 25", genre: "Sport", emoji: "⚽", color: Colors.green),
+    Game(title: "GTA VI", genre: "Action", emoji: "🚗", color: Colors.orange),
+    Game(title: "Spider-Man", genre: "Aventure", emoji: "🕸️", color: Colors.red),
+  ];
 
   @override
   Widget build(BuildContext context) {
     return CupertinoPageScaffold(
-      child: Stack(
-        children: [
-          // Fond dégradé style Aura
-          Container(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Color(0xFF5D3FD3), Color(0xFF121212)],
-              ),
-            ),
-          ),
-          // La carte en verre
-          Center(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(30),
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
-                child: Container(
-                  width: 300,
-                  height: 180,
-                  decoration: BoxDecoration(
-                    color: const Color(0x1AFFFFFF), // 10% blanc (Liquid Glass)
-                    borderRadius: BorderRadius.circular(30),
-                    border: Border.all(color: const Color(0x33FFFFFF)),
-                  ),
-                  child: const Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(CupertinoIcons.apple_logo, size: 50, color: Color(0xFFFFFFFF)),
-                      SizedBox(height: 10),
-                      Text("iOS Style on Windows", 
-                        style: TextStyle(color: Color(0xFFFFFFFF), fontSize: 18, fontWeight: FontWeight.w600)),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
+      navigationBar: const CupertinoNavigationBar(middle: Text("Mes Jeux iOS")),
+      child: ListView.builder(
+        itemCount: myGames.length,
+        itemBuilder: (context, index) {
+          return CupertinoListTile(
+            title: Text(myGames[index].title),
+            leading: Text(myGames[index].emoji),
+          );
+        },
       ),
     );
   }
